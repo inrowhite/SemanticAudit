@@ -1,0 +1,17 @@
+original,renamed,field,alias,type,slot,delta,depth,expected
+readStock,z0,stock,a1,int,-1,0,0,both
+readUnits,z1,units,b2,long,-1,0,0,both
+deposit,z2,stock,a1,int,0,1,0,both
+withdraw,z3,stock,a1,int,0,-1,0,both
+add,z4,units,b2,long,1,1,0,both
+remove,z5,units,b2,long,1,-1,0,both
+move,z6,stock,a1,int,1,1,0,both
+relay,z7,stock,a1,int,1,1,1,both
+dispatch,z8,stock,a1,int,0,1,2,both
+folded,z9,stock,a1,int,0,1,0,binary
+other,z10,,,,,,,unknown
+split,z11,,,,,,,unknown
+conditional,z12,,,,,,,unknown
+doubleStep,z13,,,,,,,unknown
+recurse,z14,,,,,,,unknown
+deferred,z15,,,,,,,unknown

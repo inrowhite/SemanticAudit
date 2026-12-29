@@ -1,0 +1,7 @@
+family,purpose,field,reader,guard
+Press,sheets,stock,readBalance,conditional
+Copier,sheets,stock,getBalance,multiple
+Orchard,fruit,stock,showBalance,step
+Basket,fruit,fruit,getFruit,receiver
+Studio,frames,frames,readFrames,conditional
+Camera,frames,frames,showFrames,step

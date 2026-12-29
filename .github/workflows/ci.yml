@@ -1,0 +1,60 @@
+name: Controlled regression
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Check out one revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Select the runner toolchain
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          if ($PSVersionTable.PSVersion -lt [version]'7.4') { throw 'PowerShell 7.4+ required' }
+          $jdk = $env:JAVA_HOME_21_X64
+          if (!$jdk -or !(& "$jdk/bin/javac" -version | Select-String '^javac 21\b')) {
+              throw 'Full JDK 21 required'
+          }
+          $mvn = (Get-Command mvn.cmd -CommandType Application).Source
+          $homes = $env:MAVEN_HOME, $env:M2_HOME, (Split-Path (Split-Path $mvn))
+          $maven = $homes | Where-Object { $_ -and (Test-Path "$_/lib/maven-core-3.9.*.jar") } | Select-Object -First 1
+          if (!$maven) { throw 'Maven 3.9.x required' }
+          "JAVA_HOME=$jdk" >> $env:GITHUB_ENV
+          "MAVEN_HOME=$maven" >> $env:GITHUB_ENV
+
+      - name: Prepare dependencies from Maven Central
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          ./experiments/build.ps1 -Jdk $env:JAVA_HOME -MavenHome $env:MAVEN_HOME -Prepare
+          ./experiments/web.ps1 -Jdk $env:JAVA_HOME -PrepareDependencies
+
+      - name: Package offline and run the controlled regression
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          ./experiments/build.ps1 -Jdk $env:JAVA_HOME -MavenHome $env:MAVEN_HOME -Run ci -Regression
+
+      - name: Reproduce the examples with the tested JAR
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $jar = (Resolve-Path 'target/p23/ci/main/target/semantic-audit.jar').Path
+          $demo = ./experiments/demo.ps1 -Jar $jar -Jdk $env:JAVA_HOME
+          $demo | Select-Object classes, matchedMethods, budgetExhausted, vulnerabilityAssessment

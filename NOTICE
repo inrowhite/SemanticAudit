@@ -1,0 +1,17 @@
+SemanticAudit
+Project maintained by inrowhite, with development and release preparation assisted by Codex.
+SemanticAudit is licensed under the Apache License, Version 2.0.
+
+The executable includes Spring Core, Spring JCL, SQLite JDBC and Jackson.
+The original dependency notices remain in META-INF. See THIRD_PARTY.md for
+versions, component paths and attribution. The distribution adds the
+following texts under licenses/ in the source tree and under
+META-INF/semanticaudit/licenses/ in the executable.
+
+FastDoubleParser 1.0.90
+Copyright (c) 2024 Werner Randelshofer, Switzerland.
+MIT License. See FastDoubleParser-1.0.90-MIT.txt.
+
+fast_double_parser
+Copyright (c) Daniel Lemire
+Boost Software License 1.0. See fast_double_parser-Boost-1.0.txt.

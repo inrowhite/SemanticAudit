@@ -1,0 +1,2 @@
+# Preserve exact fixture, model input and preregistration bytes across checkouts.
+* -text

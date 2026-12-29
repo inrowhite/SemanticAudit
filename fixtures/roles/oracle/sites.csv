@@ -1,0 +1,11 @@
+owner,caller,operation,status
+Bin,route,takeStock,witnessed_deviation
+Bin,route,addPick,satisfied
+Bin,reverse,takePick,satisfied
+Bin,reverse,addStock,satisfied
+Hub,ship,load,satisfied
+Hub,ship,stage,satisfied
+Hub,voidOrder,unstage,witnessed_deviation
+Rack,pending,pull,witnessed_deviation
+Rack,late,put,witnessed_deviation
+Rack,late,revoke,witnessed_deviation

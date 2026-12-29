@@ -1,0 +1,8 @@
+method,line,trigger,expected,witness
+adjust,14,pin(key),witnessed_deviation,skip=true
+replace,21,claim(key),witnessed_deviation,invalid=true
+snapshot,29,pin(key),satisfied,alias
+update,35,claim(key),satisfied,finally
+rotate,44,pin(first),witnessed_deviation,normal_exit
+rotate,45,pin(second),satisfied,same_object_release
+clear,50,claim(key),witnessed_deviation,normal_exit

@@ -1,0 +1,9 @@
+family,purpose,field
+Loom,thread,amount
+Spool,thread,length
+Choir,voices,amount
+Band,voices,amount
+Tray,beads,dots
+Box,beads,dots
+Map,tiles,cells
+Board,tiles,tiles
