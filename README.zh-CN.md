@@ -1,6 +1,6 @@
 # SemanticAudit
 
-[English](README.md) · 简体中文 · [架构图](docs/architecture-map.md) · [自动化检查](docs/ci.md) · [逐步示例](docs/examples.md) · [实验索引](experiments/README.md) · [发行说明](docs/release-notes.md)
+[English](README.md) · 简体中文 · [架构图](docs/architecture-map.md) · [自动化检查](docs/ci.md) · [逐步示例](docs/examples.md) · [实验索引](experiments/README.md) · [发行说明](docs/release-notes.md) · [P28～P35 研究进展](research/README.md)
 
 SemanticAudit 是面向 Java 开发者和静态分析研究者的离线研究框架。它从项目内的训练源码学习调用约定，再到独立测试源码中检查对象和退出路径。你可以从 JSONL 里的文件、行号和路径证据回到源码复核。
 
@@ -89,5 +89,5 @@ Proposed 在 18 个已知方法角色中判对 12 个、错分 4 个、弃判 2 
 ## 继续阅读
 
 - [架构与三种输入](docs/architecture-map.md) · [IR v8 与报告 v2](docs/data.md) · [已知局限](docs/limitations.md)
-- [实验索引](experiments/README.md) · [发行说明](docs/release-notes.md) · [贡献指南](CONTRIBUTING.md) · [变更记录](CHANGELOG.md)
+- [实验索引](experiments/README.md) · [发行说明](docs/release-notes.md) · [P28～P35 研究进展](research/README.md) · [贡献指南](CONTRIBUTING.md) · [变更记录](CHANGELOG.md)
 - 项目采用 [Apache-2.0](LICENSE)。参阅[项目声明](NOTICE)、[第三方组件](THIRD_PARTY.md)及[发布范围](docs/scope.md)。请将数据库、快照和详细报告留在本地。

@@ -1,6 +1,6 @@
 # SemanticAudit
 
-[简体中文](README.zh-CN.md) · [Architecture](docs/architecture-map.md) · [CI](docs/ci.md) · [Worked examples](docs/examples.md) · [Experiments](experiments/README.md) · [Release notes](docs/release-notes.md)
+[简体中文](README.zh-CN.md) · [Architecture](docs/architecture-map.md) · [CI](docs/ci.md) · [Worked examples](docs/examples.md) · [Experiments](experiments/README.md) · [Release notes](docs/release-notes.md) · [P28–P35 research](research/README.md)
 
 SemanticAudit is an offline Java 21 static analysis CLI for developers and researchers studying how a project uses its own APIs. Learn a protocol from one set of Java sources, then inspect paths through a separate set. Each lock finding identifies a call site and records the evidence or the gap that prevented a decision.
 
